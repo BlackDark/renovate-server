@@ -154,8 +154,7 @@ func (r *redisStore) LoadRunHandles() map[string]string {
 	defer cancel()
 	out := map[string]string{}
 	iter := r.client.Scan(ctx, 0, r.prefix+"handle:*", 100).Iterator()
-	for iter.Next(ctx) {
-		key := iter.Val()
+	for key := range iter.Vals(ctx) {
 		data, err := r.client.Get(ctx, key).Result()
 		if err != nil {
 			continue
@@ -181,8 +180,7 @@ func (r *redisStore) Snapshot() map[string]RepoStatus {
 	defer cancel()
 	out := map[string]RepoStatus{}
 	iter := r.client.Scan(ctx, 0, r.prefix+"repo:*", 100).Iterator()
-	for iter.Next(ctx) {
-		key := iter.Val()
+	for key := range iter.Vals(ctx) {
 		fields, err := r.client.HGetAll(ctx, key).Result()
 		if err != nil || len(fields) == 0 {
 			continue
