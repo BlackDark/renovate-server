@@ -12,7 +12,7 @@
 #
 # variables (this example):
 #   RENOVATE_REPO   - the repository to run on (from `variables` templates)
-#   TRIGGER_REASON  - merge_request | issue | push | cron | rerun
+#   TRIGGER_REASON  - merge_request | issue | push | cron | rerun | manual
 #
 # inputs (optional alternative; executor config key `inputs`):
 #   spec:
