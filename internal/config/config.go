@@ -113,7 +113,7 @@ type Schedule struct {
 // Type are used.
 type Executor struct {
 	Name string `yaml:"name"`
-	Type string `yaml:"type"` // gitlabPipeline|kubernetes|docker
+	Type string `yaml:"type"` // gitlabPipeline|kubernetes|docker|noop
 
 	// gitlabPipeline
 	Platform     string            `yaml:"platform"` // references Platform.Name

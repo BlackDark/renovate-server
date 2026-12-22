@@ -1,5 +1,6 @@
 // Package executor defines how renovate runs are started and awaited;
-// implementations live in the subpackages gitlabci, kubernetes and docker.
+// implementations live in the subpackages gitlabci, kubernetes, docker and
+// noop.
 package executor
 
 import (

@@ -17,8 +17,8 @@ import (
 var envVarPattern = regexp.MustCompile(`\$\{([A-Za-z_][A-Za-z0-9_]*)\}`)
 
 // Load reads the YAML config at path, expands ${VAR} references from the
-// environment, applies defaults and validates. Any unset variable, unknown
-// field or invalid reference is an error.
+// environment, applies defaults and validates. Any unset variable or invalid
+// reference is an error; unknown fields are ignored.
 func Load(path string) (*Config, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
