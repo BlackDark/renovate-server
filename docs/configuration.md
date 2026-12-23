@@ -43,7 +43,7 @@ values suffice).
 | `webhook.path` | yes | HTTP path the webhook is served on |
 | `webhook.secret` | gitlab: one of secret/signingSecret; github: yes | GitLab: legacy `X-Gitlab-Token`; GitHub: HMAC secret |
 | `webhook.signingSecret` | gitlab: one of secret/signingSecret | GitLab signing token (`whsec_…`); verifies `webhook-signature` when present |
-| `events` | no | Subset of `merge_request`, `issue`, `push` |
+| `events` | no | Subset of `merge_request`, `issue`, `push`. Default none: every webhook event is ignored |
 | `discovery.groups` | for cron | Top groups (GitLab, incl. subgroups) or orgs (GitHub); also the webhook allowlist — events for repos outside are ignored (empty = allow all) |
 | `discovery.excludeArchived` | no | Skip archived repos during discovery |
 | `schedule.crontabs` | no | Standard cron expressions for periodic full runs |
@@ -51,7 +51,7 @@ values suffice).
 
 ## `executors[]`
 
-Common: `name`, `type` (`gitlabPipeline` | `kubernetes` | `docker`).
+Common: `name`, `type` (`gitlabPipeline` | `kubernetes` | `docker` | `noop`).
 
 **gitlabPipeline** — `platform` (a gitlab platform name), `project` (the runner
 project), `ref` (default `main`), `triggerToken`, `variables` and optional
@@ -175,6 +175,7 @@ config:
       webhook:
         path: /webhook/gitlab
         secret: ${GITLAB_WEBHOOK_SECRET}
+      events: [merge_request, issue]
   executors:
     - name: shadow
       type: noop

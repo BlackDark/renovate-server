@@ -79,7 +79,6 @@ func run(configPath string) error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	// Platforms.
 	platforms := make([]platform.Platform, 0, len(cfg.Platforms))
 	gitlabPlatforms := map[string]*gitlabplatform.GitLab{}
 	for _, pc := range cfg.Platforms {
@@ -111,7 +110,6 @@ func run(configPath string) error {
 		st = store.NewMemory()
 	}
 
-	// Executors.
 	executors := map[string]executor.Executor{}
 	for _, ec := range cfg.Executors {
 		switch ec.Type {
@@ -142,7 +140,6 @@ func run(configPath string) error {
 		}
 	}
 
-	// Core.
 	reg := prometheus.NewRegistry()
 	m := metrics.New(reg, st)
 	hist := history.New(cfg.Server.HistorySize)
@@ -159,7 +156,7 @@ func run(configPath string) error {
 		History:       hist,
 	})
 
-	// Re-adopt in-flight runs (kubernetes executor).
+	// Re-adopt in-flight runs (executors implementing Adoptable).
 	for name, ex := range executors {
 		adoptable, ok := ex.(executor.Adoptable)
 		if !ok {
@@ -198,7 +195,6 @@ func run(configPath string) error {
 		log.Info("store recovery finished", "requeuedRepos", requeued)
 	}
 
-	// Cron schedules.
 	sched := schedule.New(log)
 	for _, p := range platforms {
 		err := sched.AddPlatform(p.Schedule(), func() {
@@ -248,7 +244,6 @@ func run(configPath string) error {
 		}
 	}()
 
-	// HTTP server.
 	srv := server.New(platforms, disp, st, hist, reg, m, log)
 	srv.SetAPIToken(cfg.Server.APIToken)
 	httpServer := &http.Server{

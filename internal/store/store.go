@@ -1,5 +1,4 @@
-// Package store tracks per-repo run state behind an interface so the
-// in-memory default can later be swapped for a shared backend (Redis).
+// Package store tracks per-repo run state, in memory or in Redis.
 package store
 
 import "time"
@@ -36,8 +35,7 @@ type RepoStatus struct {
 }
 
 // Store tracks per-repo run state. Implementations must be safe for
-// concurrent use. The memory implementation is the default; the interface
-// exists so a Redis-backed implementation can replace it later.
+// concurrent use.
 type Store interface {
 	Queue(key, reason string) QueueResult
 	StartRun(key string)

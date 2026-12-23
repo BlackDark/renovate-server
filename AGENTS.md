@@ -12,7 +12,7 @@ Follows https://github.com/BlackDark/agent-presets/blob/main/stack/core.md.
 Deviations:
 - Go, not TypeScript: existing server, static binary, talks to the Kubernetes and Docker APIs.
 - `mise run check` is `gofmt -l`, `golangci-lint fmt --diff`, `golangci-lint run`, `go vet ./...`, `go test -race ./...`. golangci-lint is the repo linter (gofmt + goimports in `.golangci.yml`). Race needs cgo.
-- Releases: release-please, then goreleaser archives, the Helm chart on `ghcr.io/blackdark/charts`, and a keyless-cosigned multi-arch image with SBOM/provenance. No version file; the tag is the version. Manifest is at the last tag, `0.6.0`.
+- Releases: release-please, then goreleaser archives, the Helm chart on `ghcr.io/blackdark/charts`, and a keyless-cosigned multi-arch image with SBOM/provenance. No version file; the tag is the version.
 - No UI. Config is YAML validated in `internal/config`, not Zod.
 
 ## Map
@@ -20,7 +20,6 @@ Deviations:
 - `cmd/renovate-server`: process entry (`-config`, `-validate`, `-version`).
 - `internal/server`: HTTP. `internal/dispatch`: lock, coalesce, route. `internal/executor`: gitlabPipeline, kubernetes, docker, noop. `internal/platform`: GitLab and GitHub webhooks. `internal/store`: memory and Redis.
 - Operator reference: `docs/configuration.md`. Annotated sample: `examples/config.yaml`.
-- `docs/superpowers/`: historical design notes. Do not treat them as current instructions.
 
 ## Every change
 
