@@ -1,6 +1,8 @@
 package config
 
 import (
+	"bytes"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -16,9 +18,12 @@ import (
 
 var envVarPattern = regexp.MustCompile(`\$\{([A-Za-z_][A-Za-z0-9_]*)\}`)
 
+// unknownKeyPattern matches yaml.v3's KnownFields error.
+var unknownKeyPattern = regexp.MustCompile(`^(line \d+): field (.*) not found in type `)
+
 // Load reads the YAML config at path, expands ${VAR} references from the
 // environment, applies defaults and validates. Any unset variable, unknown
-// field or invalid reference is an error.
+// key or invalid reference is an error.
 func Load(path string) (*Config, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -38,6 +43,10 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("unset environment variables referenced in config: %v", missing)
 	}
 
+	if err := checkUnknownKeys(raw); err != nil {
+		return nil, fmt.Errorf("parse config: %w", err)
+	}
+
 	var cfg Config
 	if err := root.Decode(&cfg); err != nil {
 		return nil, fmt.Errorf("parse config: %w", err)
@@ -48,6 +57,28 @@ func Load(path string) (*Config, error) {
 		return nil, fmt.Errorf("invalid config: %w", err)
 	}
 	return &cfg, nil
+}
+
+// checkUnknownKeys reports keys that Config has no field for. yaml.Node.Decode
+// cannot do that, so this decodes the raw bytes a second time. Other errors are
+// dropped: unexpanded ${VAR} values need not match their field's type.
+func checkUnknownKeys(raw []byte) error {
+	dec := yaml.NewDecoder(bytes.NewReader(raw))
+	dec.KnownFields(true)
+	var typeErr *yaml.TypeError
+	if !errors.As(dec.Decode(new(Config)), &typeErr) {
+		return nil
+	}
+	var unknown []string
+	for _, msg := range typeErr.Errors {
+		if m := unknownKeyPattern.FindStringSubmatch(msg); m != nil {
+			unknown = append(unknown, fmt.Sprintf("%s: unknown key %q", m[1], m[2]))
+		}
+	}
+	if len(unknown) == 0 {
+		return nil
+	}
+	return errors.New(strings.Join(unknown, "; "))
 }
 
 func expandNode(n *yaml.Node, missing *[]string) {

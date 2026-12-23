@@ -156,7 +156,8 @@ func TestValidationErrors(t *testing.T) {
 		wantErr string
 	}{
 		{"no platforms", func(s string) string {
-			return strings.Replace(s, "platforms:", "platformsX:", 1)
+			start, end := strings.Index(s, "platforms:"), strings.Index(s, "executors:")
+			return s[:start] + s[end:]
 		}, "at least one platform"},
 		{"bad log level", func(s string) string {
 			return strings.Replace(s, `listen: ":9090"`, "listen: \":9090\"\n  log:\n    level: loud", 1)
@@ -207,5 +208,49 @@ func TestValidationErrors(t *testing.T) {
 				t.Fatalf("want error containing %q, got %v", tc.wantErr, err)
 			}
 		})
+	}
+}
+
+func TestLoadRejectsUnknownKeys(t *testing.T) {
+	t.Setenv("TEST_GL_TOKEN", "tok")
+	t.Setenv("TEST_GL_SECRET", "sec")
+	cases := map[string]struct{ old, new, want string }{
+		"top level": {"rules:", "rule:\n  - {}\nrules:", `unknown key "rule"`},
+		"server":    {`listen: ":9090"`, `listne: ":9090"`, `line 3: unknown key "listne"`},
+		"platform":  {"events: [merge_request, issue]", "event: [issue]", `unknown key "event"`},
+		"nested":    {"excludeArchived: true", "excludeArchive: true", `unknown key "excludeArchive"`},
+		"rule":      {"disabled: true", "disable: true", `unknown key "disable"`},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			_, err := Load(writeConfig(t, strings.Replace(validConfig, tc.old, tc.new, 1)))
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("got %v, want error containing %q", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestLoadExpandsTypedFieldsAndMergeKeys(t *testing.T) {
+	t.Setenv("TEST_GL_TOKEN", "tok")
+	t.Setenv("TEST_GL_SECRET", "sec")
+	t.Setenv("TEST_DEBOUNCE", "3s")
+	content := strings.Replace(validConfig, `listen: ":9090"`, "debounce: ${TEST_DEBOUNCE}", 1)
+	content = strings.Replace(content, "  - match: \"**\"\n    executor: ci", "  - &all {match: \"**\", executor: ci}\n  - <<: *all", 1)
+	cfg, err := Load(writeConfig(t, content))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Server.Debounce != 3*time.Second {
+		t.Fatalf("debounce = %v", cfg.Server.Debounce)
+	}
+}
+
+func TestLoadShippedExample(t *testing.T) {
+	for _, name := range []string{"GITLAB_TOKEN", "GITLAB_WEBHOOK_SECRET", "PIPELINE_TRIGGER_TOKEN"} {
+		t.Setenv(name, "dummy")
+	}
+	if _, err := Load("../../examples/config.yaml"); err != nil {
+		t.Fatal(err)
 	}
 }
