@@ -6,7 +6,7 @@ require (
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/docker/docker v28.5.2+incompatible
-	github.com/google/go-github/v93 v93.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/opencontainers/image-spec v1.1.1
 	github.com/prometheus/client_golang v1.25.0
 	github.com/redis/go-redis/v9 v9.24.1
