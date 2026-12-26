@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.2](https://github.com/BlackDark/renovate-server/compare/v0.6.1...v0.6.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **config:** reject unknown config keys ([#77](https://github.com/BlackDark/renovate-server/issues/77)) ([768385b](https://github.com/BlackDark/renovate-server/commit/768385b2d1b953a416da2e3225b045eae20e6025))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.72.0 ([#80](https://github.com/BlackDark/renovate-server/issues/80)) ([c4c98dd](https://github.com/BlackDark/renovate-server/commit/c4c98ddc4e9b97f10253a47bf3f7c0b70a132f96))
+
+
+### Documentation
+
+* drop finished plans and fix the config reference ([#76](https://github.com/BlackDark/renovate-server/issues/76)) ([6731c8d](https://github.com/BlackDark/renovate-server/commit/6731c8d8c7e617715caabba36e67cc6cd106f5d7))
+
 ## [0.6.1](https://github.com/BlackDark/renovate-server/compare/v0.6.0...v0.6.1) (2026-12-22)
 
 
