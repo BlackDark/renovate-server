@@ -145,8 +145,8 @@ github.com/yuin/gopher-lua v1.1.1 h1:kYKnWBjvbNP4XLT3+bPEwAXJx262OhaHDWDVOPjL46M
 github.com/yuin/gopher-lua v1.1.1/go.mod h1:GBR0iDaNXjAgGg9zfCvksxSRnQx76gclCIb7kdAd1Pw=
 github.com/zeebo/xxh3 v1.1.0 h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=
 github.com/zeebo/xxh3 v1.1.0/go.mod h1:IisAie1LELR4xhVinxWS5+zf1lA4p0MW4T+w+W07F5s=
-gitlab.com/gitlab-org/api/client-go/v3 v3.70.0 h1:uRt+dLl1wayT1al01mMe2TUl+L2CwZw8Tp7WkYnVC8M=
-gitlab.com/gitlab-org/api/client-go/v3 v3.70.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
+gitlab.com/gitlab-org/api/client-go/v3 v3.72.0 h1:HUpJ0PnR3K38ym3pp/SqHBI965zo7jQftjOjzV7lYVs=
+gitlab.com/gitlab-org/api/client-go/v3 v3.72.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
 go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 h1:8tvICD4vSTOOsNrsI4Ljf6C+6UKvpTEH5XY3JMoyPoo=
